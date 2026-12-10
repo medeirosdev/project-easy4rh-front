@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useBreakpoint } from '../hooks/useBreakpoint'
-import illustration from '../assets/login-illustration.png'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import illustration from '../assets/login-illustration.webp'
 
 export default function ConsultoriaLoginPage({ navigate }) {
   const { login, register } = useAuth()
@@ -75,9 +73,8 @@ export default function ConsultoriaLoginPage({ navigate }) {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'white', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: 'white', display: 'flex', flexDirection: 'column' }}>
 
-      <Navbar navigate={navigate} page="login" />
 
       {/* Content */}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? '40px 20px' : '60px 40px' }}>
@@ -178,7 +175,6 @@ export default function ConsultoriaLoginPage({ navigate }) {
         </div>
       </div>
 
-      <Footer navigate={navigate} />
 
     </div>
   )

@@ -1,95 +1,141 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* ──────────────────────────────────────────────────────────────
+   Tokens de design da Easy4RH
+   Use sempre estas cores/fontes (ex.: bg-brand-600, text-ink, font-display)
+   em vez de valores soltos, para manter o site consistente.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
 
-body {
-  font-family: 'Poppins', 'Segoe UI', sans-serif;
-  background: #f8fafc;
-  color: #222;
-  background: #e8f0f8;
-}
+  --color-ink: #14213d;
+  --color-muted: #5b6780;
+  --color-line: #dfe5f0;
+  --color-canvas: #f5f7fb;
+  --color-soft: #eaf0fb;
+  --color-navy: #0b1b3a;
+  --color-navy-800: #12264d;
 
-button {
-  font-family: inherit;
-}
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce7fd;
+  --color-brand-200: #bcd0fb;
+  --color-brand-300: #8eb0f7;
+  --color-brand-400: #5a8af2;
+  --color-brand-500: #2f6fed;
+  --color-brand-600: #1f5ad6;
+  --color-brand-700: #1946ad;
+  --color-brand-800: #163b8a;
+  --color-brand-900: #13306b;
 
-input, select, textarea {
-  font-family: inherit;
-}
+  /* Uma cor por P (mesmas do Diagnóstico) */
+  --color-pessoas: #2f6fed;
+  --color-processos: #0fa3a3;
+  --color-performance: #e27a0e;
+  --color-prevencao: #1e9a64;
 
-ul {
-  list-style: disc;
-}
+  --shadow-card: 0 1px 2px rgb(20 33 61 / 0.04), 0 8px 24px rgb(20 33 61 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(20 33 61 / 0.05), 0 20px 44px rgb(20 33 61 / 0.12);
 
-.desktop-nav {
-  display: flex;
-}
+  --animate-fade-up: fade-up 0.5s ease both;
+  --animate-fade-in: fade-in 0.2s ease both;
+  --animate-pop-in: pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
-.btn-hover:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.card-hover {
-  transition: all 0.2s;
-}
-
-.card-hover:hover {
-  box-shadow: 0 8px 28px rgba(30, 74, 138, 0.14) !important;
-  transform: translateY(-2px);
-}
-
-.fade-in {
-  animation: fadeIn 0.4s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 }
 
-*:focus-visible {
-  outline: 2px solid #1e4a8a;
-  outline-offset: 2px;
-  border-radius: 4px;
+/* Placeholder animado enquanto o conteúdo carrega */
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-soft) 25%, #f6f8fc 50%, var(--color-soft) 75%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 0.5rem;
 }
 
-@media (max-width: 768px) {
-  .desktop-nav {
-    display: none !important;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"] { cursor: pointer; }
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Legado: classes usadas pelas telas ainda não migradas
+   (painéis, vagas, login). Ficam em @layer base para nunca
+   sobrescrever os utilitários do Tailwind. Remover conforme as
+   telas forem migradas.
+   ────────────────────────────────────────────────────────────── */
+@layer base {
+  /* Desfaz, só dentro das telas antigas, o reset do Tailwind (preflight)
+     nos pontos em que elas dependiam do padrão do navegador. */
+  .legacy-page :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+  .legacy-page :where(a) { color: revert; text-decoration: revert; }
+  .legacy-page :where(img, svg, video, canvas) { display: revert; vertical-align: revert; }
+  .legacy-page :where(ul) { list-style: disc; }
+  .legacy-page :where(ol) { list-style: decimal; }
+  .legacy-page :where(button, input, select, textarea) {
+    border-width: revert; border-style: revert; background-color: revert;
   }
 
-  .grid-2 {
-    grid-template-columns: 1fr !important;
+  /* Componentes novos (Tailwind) dentro de uma tela antiga: marque com .modern */
+  .legacy-page :where(.modern) :where(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+  .legacy-page :where(.modern) :where(a) { color: inherit; text-decoration: inherit; }
+  .legacy-page :where(.modern) :where(img, svg, video, canvas) { display: block; vertical-align: middle; }
+  .legacy-page :where(.modern) :where(ul, ol) { list-style: none; }
+  .legacy-page :where(.modern) :where(button, input, select, textarea) {
+    border-width: 0; border-style: solid; background-color: transparent;
   }
 
-  .grid-3 {
-    grid-template-columns: 1fr !important;
+  .fade-in { animation: fade-up 0.4s ease; }
+  .btn-hover:hover { opacity: 0.9; transform: translateY(-1px); }
+  .card-hover { transition: all 0.2s; }
+  .card-hover:hover {
+    box-shadow: 0 8px 28px rgba(30, 74, 138, 0.14) !important;
+    transform: translateY(-2px);
   }
 
-  .grid-4 {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  .search-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .detail-grid {
-    grid-template-columns: 1fr !important;
-  }
-
-  .sidebar {
-    display: none;
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .search-grid, .detail-grid { grid-template-columns: 1fr !important; }
+    .grid-4 { grid-template-columns: 1fr 1fr !important; }
+    .sidebar { display: none; }
   }
 }

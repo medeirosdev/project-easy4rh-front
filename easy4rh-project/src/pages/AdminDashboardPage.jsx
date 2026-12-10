@@ -2,9 +2,11 @@ import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 import { adminApi, pendingApprovalsApi } from '../services/api'
+import LeadsSection from '../components/admin/LeadsSection'
 
 const menuItems = [
   { id: 'resumo',      label: 'Resumo' },
+  { id: 'leads',       label: 'Leads do site' },
   { id: 'vagas',       label: 'Vagas' },
   { id: 'usuarios',    label: 'Usuários' },
   { id: 'aprovacoes',  label: 'Aprovações' },
@@ -845,6 +847,7 @@ export default function AdminDashboardPage({ navigate }) {
   const renderSection = () => {
     switch (activeSection) {
       case 'resumo':     return <ResumoSection />
+      case 'leads':      return <LeadsSection />
       case 'vagas':      return <VagasSection />
       case 'usuarios':   return <UsuariosSection currentUserId={user.id} />
       case 'aprovacoes': return <AprovacoesSection />

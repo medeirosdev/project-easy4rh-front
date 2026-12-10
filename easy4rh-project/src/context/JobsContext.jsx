@@ -21,24 +21,46 @@ export const contractTypeMap = { CLT: 'CLT', PJ: 'PJ', INTERNSHIP: 'Estágio', T
 
 const logoColors = ['#0066FF', '#CC0000', '#004B9B', '#E31E26', '#333333', '#009944', '#E60000', '#8B5CF6']
 
+const brl = (n) => `R$ ${Number(n).toLocaleString('pt-BR')}`
+
+function salaryLabel(job) {
+  // Recrutador pediu para não divulgar a faixa salarial
+  if (job.hideSalary) return 'A combinar'
+  if (job.salaryMin != null && job.salaryMax != null) return `${brl(job.salaryMin)} – ${brl(job.salaryMax)}`
+  if (job.salaryMin != null) return `A partir de ${brl(job.salaryMin)}`
+  if (job.salaryMax != null) return `Até ${brl(job.salaryMax)}`
+  return job.salary || 'A combinar'
+}
+
+const CONFIDENTIAL_COMPANY = { id: null, name: 'Empresa confidencial', logoUrl: null }
+
+/** Mesma empresa → mesma cor de logo, em qualquer tela. */
+function colorFor(key, fallbackIndex) {
+  if (!key) return logoColors[fallbackIndex % logoColors.length]
+  let h = 0
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return logoColors[h % logoColors.length]
+}
+
 export function normalizeJob(job, index = 0) {
-  const companyName = typeof job.company === 'object' && job.company ? job.company.name : (job.company || '')
-  const companyLogo = typeof job.company === 'object' && job.company && job.company.logoUrl
-    ? job.company.logoUrl
-    : companyName.slice(0, 2).toUpperCase()
+  // A listagem pública devolve a empresa real mesmo em vagas confidenciais;
+  // mascaramos aqui para nenhuma tela exibir o nome.
+  const company = job.isConfidential ? CONFIDENTIAL_COMPANY : job.company
+  const companyName = typeof company === 'object' && company ? company.name : (company || '')
+  const companyLogo = typeof company === 'object' && company && company.logoUrl
+    ? company.logoUrl
+    : job.isConfidential ? '' : companyName.slice(0, 2).toUpperCase()
 
   return {
     ...job,
-    company: job.company,
-    logo: job.logo || companyLogo,
-    logoColor: job.logoColor || logoColors[index % logoColors.length],
+    company,
+    logo: job.isConfidential ? companyLogo : (job.logo || companyLogo),
+    logoColor: job.logoColor || colorFor(typeof company === 'object' && company ? company.id || company.name : company, index),
     type: locationTypeMap[job.locationType] || job.type || 'Presencial',
     level: experienceLevelMap[job.experienceLevel] || job.level || 'Pleno',
     contract: contractTypeMap[job.contractType] || job.contract || null,
     location: job.city && job.state ? `${job.city}, ${job.state}` : (job.location || ''),
-    salary: job.salaryMin != null
-      ? `R$ ${job.salaryMin.toLocaleString('pt-BR')}${job.salaryMax ? ` – R$ ${job.salaryMax.toLocaleString('pt-BR')}` : ''}`
-      : (job.salary || 'A combinar'),
+    salary: salaryLabel(job),
     posted: job.createdAt
       ? `${Math.max(1, Math.floor((Date.now() - new Date(job.createdAt).getTime()) / 86400000))} dias`
       : (job.posted || 'Recente'),
@@ -52,7 +74,7 @@ export function normalizeJob(job, index = 0) {
 
 const courseLevelMap = { BEGINNER: 'Básico', INTERMEDIATE: 'Intermediário', ADVANCED: 'Avançado' }
 
-function normalizeCourse(course) {
+export function normalizeCourse(course) {
   return {
     ...course,
     level: courseLevelMap[course.level] || course.level || 'Básico',

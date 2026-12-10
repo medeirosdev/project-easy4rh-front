@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import QRCode from 'react-qr-code'
-import logoImg from '../assets/logo.png'
+import logoImg from '../assets/brand/logo.webp'
 
 function getJobUrl(jobId) {
   return `${window.location.origin}?job=${jobId}`

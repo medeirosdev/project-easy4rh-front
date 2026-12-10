@@ -264,7 +264,10 @@ export const companiesApi = {
 // ── Courses / LMS ─────────────────────────────────────────────
 
 export const coursesApi = {
-  list: () => request('GET', '/courses'),
+  list: (params = {}) => {
+    const qs = buildQs(params)
+    return request('GET', `/courses${qs ? '?' + qs : ''}`)
+  },
   get: (id) => request('GET', `/courses/${id}`),
   create: (data) => request('POST', '/courses', data),
   update: (id, data) => request('PATCH', `/courses/${id}`, data),
@@ -397,6 +400,41 @@ export const auditApi = {
 export const certificatesApi = {
   generate: (enrollmentId) => request('POST', `/enrollments/${enrollmentId}/certificate`),
   my: () => request('GET', '/certificates/my'),
+}
+
+// ── Leads (formulários públicos do site) ───────────────────────
+
+// Requisição sem token: formulários públicos não podem falhar por sessão expirada.
+async function publicRequest(method, path, body) {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    const details = data?.details?.validationErrors
+    const message = Array.isArray(details) && details.length ? details[0] : data?.message
+    if (res.status === 429) throw new Error('Muitas tentativas seguidas. Aguarde um minuto e tente de novo.')
+    throw new Error(message || `Erro ${res.status}`)
+  }
+  return data
+}
+
+export const leadsApi = {
+  /** source: 'CONTACT' | 'EASY_PLUS' | 'TRACKS' */
+  create: (data) => publicRequest('POST', '/leads', data),
+  createDiagnostic: (data) => publicRequest('POST', '/leads/diagnostic', data),
+  requestContact: (id, token, wantsContact) =>
+    publicRequest('PATCH', `/leads/diagnostic/${id}/contact`, { token, wantsContact }),
+
+  // Admin (JWT)
+  list: (params = {}) => {
+    const qs = buildQs(params)
+    return request('GET', `/leads${qs ? '?' + qs : ''}`)
+  },
+  update: (id, data) => request('PATCH', `/leads/${id}`, data),
+  remove: (id) => request('DELETE', `/leads/${id}`),
 }
 
 // ── Aprovação de contas pendentes (admin, autenticação JWT normal — não o X-Audit-Key) ──

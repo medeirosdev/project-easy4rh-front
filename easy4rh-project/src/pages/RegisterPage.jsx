@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 
 export default function RegisterPage({ navigate }) {
   const { register } = useAuth();
@@ -52,9 +50,8 @@ export default function RegisterPage({ navigate }) {
   });
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div style={{ display: "flex", flexDirection: "column" }}>
 
-      <Navbar navigate={navigate} page="register" />
 
       <div style={{ flex: 1 }}>
         <div style={{ background: "linear-gradient(135deg, #1e3a6e, #2a5298, #4a9edd)", padding: "40px 20px 60px" }}>
@@ -182,7 +179,6 @@ export default function RegisterPage({ navigate }) {
         </div>
       </div>
 
-      <Footer navigate={navigate} />
 
     </div>
   );
