@@ -28,7 +28,7 @@ import RegisterPage from './pages/RegisterPage'
 // Telas pesadas carregadas sob demanda (não entram no carregamento do site público)
 const PlataformaPage = lazy(() => import('./pages/PlataformaPage'))
 const CandidatoDashboard = lazy(() => import('./pages/CandidatoDashboard'))
-const RecrutadorDashboard = lazy(() => import('./pages/RecrutadorDashboard'))
+const RecruiterDashboard = lazy(() => import('./pages/painel/recrutador'))
 const AdminAuditPage = lazy(() => import('./pages/AdminAuditPage'))
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'))
 
@@ -81,9 +81,7 @@ export default function App() {
             <Route path="painel/candidato" element={
               <RequireAuth><Legacy title="Meu painel" render={(nav) => <CandidatoDashboard navigate={nav} />} /></RequireAuth>
             } />
-            <Route path="painel/recrutador" element={
-              <RequireAuth><Legacy title="Painel da empresa" render={(nav) => <RecrutadorDashboard navigate={nav} />} /></RequireAuth>
-            } />
+            <Route path="painel/recrutador" element={<RequireAuth><RecruiterDashboard /></RequireAuth>} />
             <Route path="admin" element={<Legacy title="Auditoria" render={(nav) => <AdminAuditPage navigate={nav} />} />} />
             <Route path="admin-dashboard" element={<Legacy title="Admin" render={(nav) => <AdminDashboardPage navigate={nav} />} />} />
           </Route>

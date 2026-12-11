@@ -33,8 +33,9 @@ export function AuthProvider({ children }) {
     // Token válido: re-verifica o role com o backend para evitar dado desatualizado
     if (storedUser?.id) {
       authApi.getUser(storedUser.id).then(freshUser => {
-        if (freshUser && freshUser.role !== storedUser.role) {
-          const updated = { ...storedUser, role: freshUser.role }
+        // Atualiza papel e aprovação (a conta pode ter sido aprovada depois do login)
+        if (freshUser && (freshUser.role !== storedUser.role || (freshUser.approved != null && freshUser.approved !== storedUser.approved))) {
+          const updated = { ...storedUser, role: freshUser.role, ...(freshUser.approved != null && { approved: freshUser.approved }) }
           saveUser(updated)
           setUser(updated)
         }

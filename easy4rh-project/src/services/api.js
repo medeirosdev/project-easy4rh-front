@@ -263,6 +263,15 @@ export const companiesApi = {
 
 // ── Courses / LMS ─────────────────────────────────────────────
 
+/** Upload genérico de imagem (capa de curso etc.). Retorna { secureUrl, … }. */
+export const uploadApi = {
+  image: (file) => {
+    const fd = new FormData()
+    fd.append('file', file)
+    return requestFormData('POST', '/upload/image', fd)
+  },
+}
+
 export const coursesApi = {
   list: (params = {}) => {
     const qs = buildQs(params)

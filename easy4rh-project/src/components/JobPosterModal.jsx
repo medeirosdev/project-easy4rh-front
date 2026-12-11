@@ -3,7 +3,7 @@ import QRCode from 'react-qr-code'
 import logoImg from '../assets/brand/logo.webp'
 
 function getJobUrl(jobId) {
-  return `${window.location.origin}?job=${jobId}`
+  return `${window.location.origin}/vagas/${jobId}`
 }
 
 function formatType(type) {
@@ -277,7 +277,7 @@ export default function JobPosterModal({ job, company, onClose }) {
               </div>
               {job.expiresAt && (
                 <div style={{ marginTop: 6, fontSize: 10.5, color: '#9ca3af' }}>
-                  Inscrições até {new Date(job.expiresAt).toLocaleDateString('pt-BR')}
+                  Inscrições até {new Date(`${String(job.expiresAt).slice(0, 10)}T12:00`).toLocaleDateString('pt-BR')}
                 </div>
               )}
             </div>
