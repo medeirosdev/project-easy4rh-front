@@ -46,6 +46,16 @@ function authHeaders() {
   }
 }
 
+/**
+ * Lê o corpo como JSON. Resposta vazia (204, ou 200 sem corpo — o NestJS
+ * responde assim quando o controller retorna null) vira null em vez de erro.
+ */
+async function readJson(res) {
+  if (res.status === 204) return null
+  const text = await res.text()
+  return text ? JSON.parse(text) : null
+}
+
 async function request(method, path, body = null) {
   const token = getToken()
 
@@ -74,9 +84,7 @@ async function request(method, path, body = null) {
     throw new Error(error.message || `Erro ${res.status}`)
   }
 
-  if (res.status === 204) return null
-
-  return res.json()
+  return readJson(res)
 }
 
 async function requestFormData(method, path, formData) {
@@ -102,8 +110,7 @@ async function requestFormData(method, path, formData) {
     const error = await res.json().catch(() => ({ message: 'Erro desconhecido' }))
     throw new Error(error.message || `Erro ${res.status}`)
   }
-  if (res.status === 204) return null
-  return res.json()
+  return readJson(res)
 }
 
 // Auth
@@ -364,8 +371,7 @@ async function requestAudit(method, path, body = null) {
     const error = await res.json().catch(() => ({ message: 'Erro desconhecido' }))
     throw new Error(error.message || `Erro ${res.status}`)
   }
-  if (res.status === 204) return null
-  return res.json()
+  return readJson(res)
 }
 
 export const adminApi = {

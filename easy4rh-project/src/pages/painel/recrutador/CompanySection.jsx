@@ -248,7 +248,7 @@ export default function CompanySection() {
           <div className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-line/70">
             <div className="h-20 bg-gradient-to-br from-navy via-brand-800 to-brand-600" />
             <div className="-mt-10 px-5 pb-5">
-              <CompanyLogo src={company?.logoUrl || undefined} name={form.name || 'Empresa'} size="lg" className="ring-4 ring-white" />
+              <CompanyLogo src={company?.logoUrl || undefined} name={form.name} size="lg" className="ring-4 ring-white" />
               <p className="mt-3 font-display text-xl font-bold text-navy">{form.name || 'Nome da empresa'}</p>
               <p className="mt-0.5 text-sm text-muted">{[form.industry, form.size && `${labelOf(COMPANY_SIZES, form.size)} pessoas`, form.city && `${form.city}${form.state ? `/${form.state}` : ''}`].filter(Boolean).join(' · ') || 'Setor · porte · cidade'}</p>
               {form.description && <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-ink">{form.description}</p>}
