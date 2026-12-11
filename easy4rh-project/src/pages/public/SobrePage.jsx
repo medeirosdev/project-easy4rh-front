@@ -6,13 +6,6 @@ import { PILARES } from '../../content/pilares'
 import { SITE } from '../../content/site'
 import { Badge, Button, Container, Section, SectionHeading } from '../../components/ui'
 import DiagnosticCta from '../../components/sections/DiagnosticCta'
-import thiagoImg from '../../assets/content/thiago.webp'
-import vanessaImg from '../../assets/content/vanessa.webp'
-
-const FOUNDERS = [
-  { name: 'Thiago Viana', role: 'Diretor / Presidente', photo: thiagoImg },
-  { name: 'Vanessa Restum', role: 'Diretora / Presidente', photo: vanessaImg },
-]
 
 const VALUES = [
   { word: 'Clareza', desc: 'Comunicação simples, direta e visual.' },
@@ -61,22 +54,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      <Section tone="canvas">
-        <SectionHeading eyebrow="Quem lidera" title="Nossos fundadores" align="center" />
-        <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
-          {FOUNDERS.map((f) => (
-            <figure key={f.name} className="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-              <img src={f.photo} alt={f.name} className="aspect-square w-full object-cover object-top" loading="lazy" width="512" height="512" />
-              <figcaption className="p-6">
-                <p className="font-display text-xl font-bold text-navy">{f.name}</p>
-                <p className="text-sm font-medium text-brand-700">{f.role}</p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </Section>
-
-      <Section>
+      <Section className="border-t border-line">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-soft p-8 sm:p-10">
             <Target className="size-9 text-brand-600" aria-hidden />
