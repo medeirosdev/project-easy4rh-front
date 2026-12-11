@@ -4,8 +4,8 @@ export const SITE = {
   name: 'Easy4RH',
   tagline: 'Fácil para você. Estratégico para o seu negócio.',
   email: 'contato@easy4rh.com.br',
-  whatsapp: '5511973384152',
-  whatsappLabel: '(11) 97338-4152',
+  whatsapp: '5511998706586',
+  whatsappLabel: '(11) 99870-6586',
   social: {
     instagram: 'https://www.instagram.com/easy4rh/',
     tiktok: 'https://www.tiktok.com/@easy4rh',

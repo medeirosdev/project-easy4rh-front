@@ -19,36 +19,44 @@ import consultora from '../../assets/people/consultora.webp'
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-sky-hero">
-      <Container wide className="relative grid items-center gap-10 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-        <div className="animate-fade-up pb-6 lg:pb-24">
-          <Badge className="bg-white/70 backdrop-blur">Consultoria de RH para o varejo</Badge>
-          <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-6xl">
+    <section className="relative overflow-hidden bg-[linear-gradient(100deg,#e6f0f9_0%,#cfe2f3_45%,#a7c8e5_100%)]">
+      {/* Brilho e círculo grande à direita, como no topo do site original */}
+      <div className="pointer-events-none absolute -left-32 -top-40 size-[34rem] rounded-full bg-white/50 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -right-40 top-10 hidden aspect-square w-[46rem] rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.55),rgba(143,183,219,0.45)_60%,rgba(96,146,196,0.35))] ring-1 ring-white/40 lg:block" aria-hidden />
+
+      <Container wide className="relative grid items-end gap-6 pt-12 sm:pt-16 lg:grid-cols-[1fr_1.1fr]">
+        <div className="animate-fade-up self-center pb-8 lg:pb-28">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-navy">Consultoria em RH</p>
+          <h1 className="mt-5 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-navy sm:text-6xl lg:text-[4.1rem]">
             O RH que transforma o <span className="text-brand-500">varejo</span> de forma <span className="text-brand-600">simples e prática</span>.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">
-            Do diagnóstico à prática: estruturamos o RH em 4 Ps estratégicos, porque resultado sustentável só acontece
-            quando Pessoas, Processos, Performance e Prevenção caminham juntos.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/80">
+            Do diagnóstico à prática: estruturamos processos e desenvolvemos pessoas com inteligência em RH.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button to={PATHS.diagnostico} size="lg">
-              <ClipboardCheck className="size-5" aria-hidden /> Fazer o diagnóstico
-            </Button>
-            <Button to={PATHS.easyPlus} variant="secondary" size="lg" className="bg-white/80">Conhecer o Easy+</Button>
+          <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+            <Button href="#servicos" size="lg" className="shadow-lg shadow-brand-600/25">Nossos serviços</Button>
+            <Button to={PATHS.trilhas} variant="secondary" size="lg" className="bg-white/70 ring-2 ring-navy/80 backdrop-blur"><span className="sm:hidden">Liderança</span><span className="hidden sm:inline">Formação de liderança</span></Button>
+            <Button to={PATHS.vagas} variant="secondary" size="lg" className="bg-white/70 ring-2 ring-navy/80 backdrop-blur">Buscar vagas</Button>
+            <Button to={PATHS.cadastro} variant="secondary" size="lg" className="bg-white/70 ring-2 ring-navy/80 backdrop-blur">Anuncie vagas</Button>
           </div>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            <Link to={PATHS.vagas} className="text-brand-700 underline-offset-4 hover:underline">Buscar vagas</Link>
-            <Link to={PATHS.cadastro} className="text-brand-700 underline-offset-4 hover:underline">Anunciar vagas</Link>
-            <Link to={PATHS.trilhas} className="text-brand-700 underline-offset-4 hover:underline">Formação de liderança</Link>
-          </div>
+          <Link to={PATHS.diagnostico} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 underline-offset-4 hover:underline">
+            <ClipboardCheck className="size-4" aria-hidden /> Faça o diagnóstico gratuito dos 4 Ps <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
 
-        <PeopleScene image={equipeHero} priority className="mx-auto w-full max-w-[560px] self-end animate-fade-up [animation-delay:120ms]">
-          <div className="absolute bottom-[14%] left-0 hidden items-center gap-3 rounded-2xl bg-white/85 p-3 pr-4 shadow-lift ring-1 ring-white backdrop-blur sm:flex">
-            <span className="grid size-11 place-items-center rounded-xl bg-navy font-display text-lg font-bold text-white">3,4</span>
-            <span className="text-xs leading-tight text-muted"><b className="block text-sm text-navy">Índice dos 4 Ps</b>exemplo de devolutiva</span>
-          </div>
-        </PeopleScene>
+        <PeopleScene
+          image={equipeHero}
+          alt="Três profissionais do varejo caminhando e sorrindo"
+          priority
+          className="mx-auto w-full max-w-[680px] self-end animate-fade-up [animation-delay:120ms] lg:-mr-6"
+          circleClassName="lg:opacity-0"
+          orbs={[
+            { label: 'Pessoas', className: 'left-[44%] top-[0%]', delay: '0s' },
+            { label: 'Processos', className: 'left-[10%] top-[30%]', delay: '1.2s' },
+            { label: 'Performance', className: 'left-[42%] top-[50%]', delay: '2.1s' },
+            { label: 'Prevenção', className: 'right-[4%] top-[34%]', delay: '0.6s' },
+          ]}
+        />
       </Container>
       <PillarsBar />
     </section>
@@ -58,7 +66,7 @@ function Hero() {
 /** Barra de vidro com os 4 Ps sobre a borda do topo (como no site original). */
 function PillarsBar() {
   return (
-    <Container wide className="relative -mt-4 pb-10 sm:-mt-10">
+    <Container wide className="relative -mt-16 pb-10 sm:-mt-24">
       <ul className="grid grid-cols-2 gap-1 rounded-3xl bg-white/80 p-2 shadow-lift ring-1 ring-white backdrop-blur-md lg:grid-cols-4">
         {PILARES.map(({ key, name, icon: Icon, tagline, color }) => (
           <li key={key}>
