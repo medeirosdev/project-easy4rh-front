@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Check, ExternalLink, FileText, FolderOpen, Inbox, Loader2, Plus, Search, Send, Trash2 } from 'lucide-react'
+import { ArrowRight, Building2, Check, ExternalLink, FileText, FolderOpen, Inbox, Loader2, Plus, Search, Send, Trash2 } from 'lucide-react'
 import { documentsApi } from '../../../services/api'
 import Button from '../../../components/ui/Button'
 import Dialog from '../../../components/ui/Dialog'
@@ -28,7 +28,37 @@ export function useCandidates() {
   }, [applications])
 }
 
-export default function DocumentsSection() {
+const HEADER = {
+  eyebrow: 'Admissão',
+  title: 'Documentos',
+  description: 'Guarde modelos (carta proposta, contrato, fichas) e envie para os candidatos aprovados acompanharem e assinarem.',
+}
+
+/** Os documentos pertencem à empresa: sem empresa cadastrada, a API recusa (403). */
+export default function DocumentsSection({ onNavigate }) {
+  const { company, companyStatus } = useRecruiter()
+  if (companyStatus === 'loading') {
+    return <div className="grid place-items-center py-32"><Loader2 className="size-8 animate-spin text-brand-500" aria-label="Carregando" /></div>
+  }
+  if (!company) {
+    return (
+      <>
+        <PageHeader {...HEADER} />
+        <Panel>
+          <EmptyState
+            icon={Building2}
+            title="Cadastre sua empresa para usar os documentos"
+            description="A biblioteca de documentos fica ligada à empresa. Depois do cadastro, você já pode adicionar modelos e enviar para os candidatos."
+            action={<Button onClick={() => onNavigate('empresa')}>Cadastrar empresa <ArrowRight className="size-4" aria-hidden /></Button>}
+          />
+        </Panel>
+      </>
+    )
+  }
+  return <DocumentsLibrary />
+}
+
+function DocumentsLibrary() {
   const toast = useToast()
   const confirm = useConfirm()
   const [tab, setTab] = useState('library')
@@ -68,9 +98,7 @@ export default function DocumentsSection() {
   return (
     <>
       <PageHeader
-        eyebrow="Admissão"
-        title="Documentos"
-        description="Guarde modelos (carta proposta, contrato, fichas) e envie para os candidatos aprovados acompanharem e assinarem."
+        {...HEADER}
         actions={<Button onClick={() => setAdding(true)}><Plus className="size-4" aria-hidden /> Adicionar documento</Button>}
       />
 
@@ -79,7 +107,7 @@ export default function DocumentsSection() {
 
       {status === 'error' && <Notice tone="error" title="Não conseguimos carregar os documentos" action={<Button size="sm" variant="secondary" onClick={load}>Tentar de novo</Button>} />}
 
-      {status === 'loading' ? <SkeletonRows rows={3} /> : tab === 'library' ? (
+      {status === 'loading' ? <SkeletonRows rows={3} /> : status === 'error' ? null : tab === 'library' ? (
         library.length === 0 ? (
           <Panel>
             <EmptyState icon={FolderOpen} title="Sua biblioteca está vazia"

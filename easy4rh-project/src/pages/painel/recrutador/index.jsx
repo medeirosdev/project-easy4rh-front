@@ -91,7 +91,7 @@ function Dashboard() {
       break
     case 'talentos': content = <TalentsSection onNavigate={go} />; break
     case 'empresa': content = <CompanySection />; break
-    case 'documentos': content = <DocumentsSection />; break
+    case 'documentos': content = <DocumentsSection onNavigate={go} />; break
     case 'cursos': content = <CoursesSection />; break
     default: content = <OverviewSection onNavigate={go} isInstructorOnly={isInstructorOnly} canTeach={canTeach} />
   }
