@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, Laptop, Search, Store, X } from 'lucide-react'
+import { ArrowRight, Award, Laptop, PlayCircle, Search, Store, X } from 'lucide-react'
 import { coursesApi } from '../../services/api'
 import { normalizeCourse } from '../../context/JobsContext'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -9,6 +9,8 @@ import { TRILHAS } from '../../content/trilhas'
 import { FAQ_SECTIONS } from '../../content/faq'
 import { Accordion, Badge, Button, Container, Section, SectionHeading, cn } from '../../components/ui'
 import CourseCard from '../../components/cards/CourseCard'
+import PeopleScene from '../../components/sections/PeopleScene'
+import grupo from '../../assets/people/grupo-lideranca.webp'
 
 const BENEFITS = [
   { icon: Laptop, title: 'Estude no seu ritmo', text: 'Cursos 100% online, de onde você estiver.' },
@@ -123,11 +125,11 @@ export default function TreinamentosPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_10%_0%,var(--color-brand-100),transparent_70%)]" />
+      <section className="relative overflow-hidden bg-sky-hero">
         <Container wide className="relative py-16 sm:py-20 lg:py-24">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="max-w-3xl animate-fade-up">
-            <Badge>Plataforma de cursos Easy4RH</Badge>
+            <Badge className="bg-white/70">Plataforma de cursos Easy4RH</Badge>
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-6xl">
               Educação que transforma a rotina da loja.
             </h1>
@@ -136,8 +138,16 @@ export default function TreinamentosPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="#cursos" size="lg">Ver cursos</Button>
-              <Button to={PATHS.trilhas} variant="secondary" size="lg">Treinamentos para empresas</Button>
+              <Button to={PATHS.trilhas} variant="secondary" size="lg" className="bg-white/80">Treinamentos para empresas</Button>
             </div>
+          </div>
+          <PeopleScene
+            image={grupo}
+            priority
+            className="mx-auto hidden w-full max-w-[460px] lg:block"
+            circleClassName="top-0"
+            orbs={[{ label: 'Certificado', className: 'left-0 top-[8%]', delay: '0s', content: <Award className="size-5" /> }, { label: 'Vídeo-aulas', className: 'right-0 top-[20%]', delay: '1.2s', content: <PlayCircle className="size-5" /> }]}
+          />
           </div>
           <ul className="mt-14 grid gap-4 sm:grid-cols-3">
             {BENEFITS.map(({ icon: Icon, title, text }) => (
@@ -154,7 +164,7 @@ export default function TreinamentosPage() {
       </section>
 
       {emAlta.length > 2 && (
-        <section className="bg-white pb-16 sm:pb-20">
+        <section className="bg-white py-16 sm:py-20">
           <Container wide>
             <div className="flex items-end justify-between gap-4">
               <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">Cursos em alta</h2>

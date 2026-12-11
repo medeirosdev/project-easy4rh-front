@@ -13,7 +13,7 @@ export default function FAQPage() {
 
   return (
     <>
-      <section className="bg-white">
+      <section className="bg-sky-hero">
         <Container className="py-16 text-center sm:py-20">
           <Badge>Central de ajuda</Badge>
           <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">Perguntas frequentes</h1>

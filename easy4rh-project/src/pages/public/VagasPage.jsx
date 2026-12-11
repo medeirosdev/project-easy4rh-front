@@ -193,7 +193,7 @@ function Hero({ search, onSearch }) {
   const openJobs = jobsMeta?.total
 
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
+    <section className="relative overflow-hidden bg-ocean text-white">
       {/* Fundo: brilhos e grade pontilhada */}
       <div className="pointer-events-none absolute -left-40 -top-40 size-[34rem] rounded-full bg-brand-600/30 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-48 right-0 size-[30rem] rounded-full bg-processos/20 blur-3xl" aria-hidden />
@@ -399,7 +399,7 @@ function CompanyBand() {
   return (
     <section className="bg-canvas pb-16 sm:pb-24">
       <Container wide>
-        <div className="relative overflow-hidden rounded-3xl bg-navy px-6 py-12 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="relative overflow-hidden rounded-3xl bg-ocean px-6 py-12 text-white sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand-600/40 blur-3xl" aria-hidden />
           <div className="relative max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Para empresas</p>

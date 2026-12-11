@@ -9,30 +9,40 @@
   --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
   --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --color-ink: #14213d;
-  --color-muted: #5b6780;
-  --color-line: #dfe5f0;
-  --color-canvas: #f5f7fb;
-  --color-soft: #eaf0fb;
-  --color-navy: #0b1b3a;
-  --color-navy-800: #12264d;
+  /* Paleta: azuis do site original da Easy4RH (azul claro + azul-aço + marinho) */
+  --color-ink: #16294a;
+  --color-muted: #52657f;
+  --color-line: #d5e2ef;
+  --color-canvas: #eef4fa;
+  --color-soft: #e1ecf7;
+  --color-navy: #1b3563;
+  --color-navy-800: #22467e;
 
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dce7fd;
-  --color-brand-200: #bcd0fb;
-  --color-brand-300: #8eb0f7;
-  --color-brand-400: #5a8af2;
-  --color-brand-500: #2f6fed;
-  --color-brand-600: #1f5ad6;
-  --color-brand-700: #1946ad;
-  --color-brand-800: #163b8a;
-  --color-brand-900: #13306b;
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #dbe8f6;
+  --color-brand-200: #b8d0ec;
+  --color-brand-300: #8fb3dc;
+  --color-brand-400: #5f8fcb;
+  --color-brand-500: #3b72b8;
+  --color-brand-600: #2a5ba3;
+  --color-brand-700: #224a88;
+  --color-brand-800: #1e3f73;
+  --color-brand-900: #1b3563;
 
-  /* Uma cor por P (mesmas do Diagnóstico) */
-  --color-pessoas: #2f6fed;
-  --color-processos: #0fa3a3;
-  --color-performance: #e27a0e;
-  --color-prevencao: #1e9a64;
+  /* Azul-aço das faixas e esferas do site original */
+  --color-steel-100: #dceaf4;
+  --color-steel-200: #bcd5e6;
+  --color-steel-300: #9dbfd6;
+  --color-steel-400: #8aaec2;
+  --color-steel-500: #5590b2;
+  --color-steel-600: #46799a;
+  --color-steel-700: #3a6482;
+
+  /* Uma cor por P, todas na família do azul (como a roda dos 4 Ps original) */
+  --color-pessoas: #2f6fb8;
+  --color-processos: #1f86ad;
+  --color-performance: #1e3f7a;
+  --color-prevencao: #4f7fae;
 
   --shadow-card: 0 1px 2px rgb(20 33 61 / 0.04), 0 8px 24px rgb(20 33 61 / 0.06);
   --shadow-lift: 0 2px 4px rgb(20 33 61 / 0.05), 0 20px 44px rgb(20 33 61 / 0.12);
@@ -80,6 +90,34 @@
   }
 }
 
+/* Fundo do topo das páginas: degradê azul claro do site original */
+@utility bg-sky-hero {
+  background:
+    radial-gradient(55% 70% at 85% 30%, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(160deg, #cfe2f3 0%, #e9f2fa 42%, #bdd7ee 100%);
+}
+
+/* Azul das páginas de vagas do site original (topos com texto branco) */
+@utility bg-ocean {
+  background: linear-gradient(160deg, #22406f 0%, #2f5f9f 50%, #4a80c2 100%);
+}
+
+/* Faixa azul-aço (Easy+, chamadas) */
+@utility bg-steel-band {
+  background: linear-gradient(135deg, #4f86ad 0%, #7ea7c2 55%, #6fa3d8 100%);
+}
+
+/* Cartão em degradê azul (serviços) */
+@utility bg-blue-card {
+  background: linear-gradient(160deg, #8db2cf 0%, #5d8db8 45%, #3e6aa0 100%);
+}
+
+/* Esfera de vidro azul dos "P" */
+@utility orb {
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #d7e8f5 18%, #8cb6d6 52%, #4d7fa8 100%);
+  box-shadow: inset -6px -8px 16px rgb(27 53 99 / 0.25), 0 10px 24px rgb(27 53 99 / 0.25);
+}
+
 /* Placeholder animado enquanto o conteúdo carrega */
 @utility skeleton {
   background: linear-gradient(90deg, var(--color-soft) 25%, #f6f8fc 50%, var(--color-soft) 75%);
@@ -101,6 +139,12 @@
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
+
+/* Peças do quebra-cabeça dos 4 Ps se encaixando */
+@keyframes puzzle-in {
+  from { transform: translate(var(--pz-x), var(--pz-y)) rotate(-6deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 /* Confete da tela de sucesso (painel) */

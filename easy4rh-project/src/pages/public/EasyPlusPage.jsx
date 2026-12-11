@@ -28,7 +28,7 @@ function Squiggle({ className }) {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
+    <section className="relative overflow-hidden bg-ocean text-white">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_0%,rgb(47_111_237/0.35),transparent_70%)]" />
       <Squiggle className="pointer-events-none absolute -left-24 top-0 hidden w-[42rem] opacity-90 lg:block" />
       <Container wide className="relative grid gap-10 pb-36 pt-20 lg:grid-cols-2 lg:items-center lg:pb-44 lg:pt-28">
@@ -91,7 +91,7 @@ export default function EasyPlusPage() {
         </div>
       </Section>
 
-      <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
+      <section className="relative overflow-hidden bg-ocean py-20 text-white sm:py-24">
         <div className="pointer-events-none absolute -right-40 top-0 size-[30rem] rounded-full bg-brand-600/25 blur-3xl" />
         <Container wide className="relative">
           <SectionHeading dark eyebrow="Por que o Easy+" title="Pilares de excelência Easy+" />

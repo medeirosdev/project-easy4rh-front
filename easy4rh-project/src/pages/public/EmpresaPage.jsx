@@ -72,7 +72,7 @@ export default function EmpresaPage() {
   return (
     <>
       {/* ── Cabeçalho ── */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-ocean text-white">
         <div className="pointer-events-none absolute -left-24 -top-32 size-[28rem] rounded-full bg-brand-600/35 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-40 right-0 size-[26rem] rounded-full bg-processos/20 blur-3xl" aria-hidden />
         <Container wide className="relative pb-10 pt-8 sm:pt-10">
@@ -316,7 +316,7 @@ function Empty({ icon: Icon, title, text, children }) {
 function HeaderSkeleton() {
   return (
     <div aria-busy="true" aria-label="Carregando empresa">
-      <div className="bg-navy pb-16 pt-10">
+      <div className="bg-ocean pb-16 pt-10">
         <Container wide>
           <div className="h-8 w-24 rounded-full bg-white/10" />
           <div className="mt-8 flex items-end gap-6">

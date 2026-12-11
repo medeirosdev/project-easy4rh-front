@@ -6,6 +6,8 @@ import { PILARES } from '../../content/pilares'
 import { SITE } from '../../content/site'
 import { Badge, Button, Container, Section, SectionHeading } from '../../components/ui'
 import DiagnosticCta from '../../components/sections/DiagnosticCta'
+import PeopleScene from '../../components/sections/PeopleScene'
+import consultoraTablet from '../../assets/people/consultora-tablet.webp'
 
 const VALUES = [
   { word: 'Clareza', desc: 'Comunicação simples, direta e visual.' },
@@ -18,10 +20,10 @@ export default function SobrePage() {
   useDocumentTitle('Sobre nós')
   return (
     <>
-      <section className="bg-white">
-        <Container wide className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-24">
-          <div className="animate-fade-up">
-            <Badge>Como tudo começou</Badge>
+      <section className="relative overflow-hidden bg-sky-hero">
+        <Container wide className="grid gap-10 pt-16 sm:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div className="animate-fade-up pb-16 sm:pb-20">
+            <Badge className="bg-white/70">Como tudo começou</Badge>
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">
               A gestão de pessoas como pilar estratégico do varejo.
             </h1>
@@ -36,25 +38,41 @@ export default function SobrePage() {
               </p>
             </div>
           </div>
-          <div className="rounded-3xl bg-navy p-8 text-white sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">Presença no mercado</p>
-            <p className="mt-4 text-lg leading-relaxed text-white/80">
-              Integramos o crescimento e a estruturação de grandes marcas, com atuação em operações de franquias e redes como:
+          <PeopleScene
+            image={consultoraTablet}
+            priority
+            className="mx-auto hidden w-full max-w-[420px] lg:block"
+            orbs={[
+              { label: 'Pessoas', className: 'right-0 top-[6%]', delay: '0s' },
+              { label: 'Processos', className: 'left-0 top-[16%]', delay: '1.1s' },
+              { label: 'Performance', className: '-left-4 top-[52%]', delay: '2s' },
+              { label: 'Prevenção', className: '-right-2 top-[40%]', delay: '0.6s' },
+            ]}
+          />
+        </Container>
+      </section>
+
+      <Section tone="canvas" className="!py-14">
+        <div className="grid gap-8 rounded-3xl bg-ocean p-8 text-white shadow-lift sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-brand-200">Presença no mercado</p>
+            <p className="mt-4 text-lg leading-relaxed text-white/90">
+              Integramos o crescimento e a estruturação de grandes marcas, com atuação em operações de franquias e redes.
             </p>
-            <ul className="mt-6 grid grid-cols-2 gap-3">
-              {SITE.clients.map((c) => (
-                <li key={c} className="rounded-2xl bg-white/[0.06] px-4 py-4 text-center font-display text-lg font-bold ring-1 ring-white/10">{c}</li>
-              ))}
-            </ul>
-            <p className="mt-6 text-[15px] leading-relaxed text-white/70">
+            <p className="mt-4 text-[15px] leading-relaxed text-white/75">
               Nossa atuação é pautada por estratégia, inovação e proximidade com o negócio, porque resultados extraordinários
               começam com uma gestão de pessoas inteligente, estruturada e orientada à performance.
             </p>
           </div>
-        </Container>
-      </section>
+          <ul className="grid grid-cols-2 gap-3">
+            {SITE.clients.map((c) => (
+              <li key={c} className="rounded-2xl bg-white/15 px-4 py-5 text-center font-display text-lg font-bold ring-1 ring-white/25 backdrop-blur-sm">{c}</li>
+            ))}
+          </ul>
+        </div>
+      </Section>
 
-      <Section className="border-t border-line">
+      <Section>
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-soft p-8 sm:p-10">
             <Target className="size-9 text-brand-600" aria-hidden />

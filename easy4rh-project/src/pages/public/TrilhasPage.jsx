@@ -89,8 +89,7 @@ export default function TrilhasPage() {
   useDocumentTitle('Trilhas corporativas')
   return (
     <>
-      <section className="relative overflow-hidden bg-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_0%_0%,var(--color-brand-100),transparent_70%)]" />
+      <section className="relative overflow-hidden bg-sky-hero">
         <Container wide className="relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:py-24">
           <div className="animate-fade-up lg:sticky lg:top-28">
             <Badge>Trilhas corporativas</Badge>
@@ -137,7 +136,7 @@ export default function TrilhasPage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-navy px-8 py-12 text-white sm:px-12 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-ocean px-8 py-12 text-white sm:px-12 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="font-display text-3xl font-bold">Precisa de uma trilha sob medida?</h2>
               <p className="mt-2 text-lg text-white/75">Nós cocriamos com você, a partir dos desafios reais da sua operação.</p>

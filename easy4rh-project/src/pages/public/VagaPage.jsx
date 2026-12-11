@@ -92,7 +92,7 @@ function JobDetail({ job }) {
   return (
     <>
       {/* ── Cabeçalho ── */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="relative overflow-hidden bg-ocean text-white">
         <div className="pointer-events-none absolute -right-32 -top-40 size-[30rem] rounded-full bg-brand-600/35 blur-3xl" aria-hidden />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -398,7 +398,7 @@ function CompanyPanel({ company }) {
 function DetailSkeleton() {
   return (
     <div aria-busy="true" aria-label="Carregando vaga">
-      <div className="bg-navy pb-32 pt-10">
+      <div className="bg-ocean pb-32 pt-10">
         <Container wide>
           <div className="h-8 w-24 rounded-full bg-white/10" />
           <div className="mt-8 flex items-center gap-6">

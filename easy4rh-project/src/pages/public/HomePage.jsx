@@ -8,64 +8,73 @@ import { SITE } from '../../content/site'
 import { TRILHAS } from '../../content/trilhas'
 import { EASY_PLUS_FRENTES } from '../../content/easyPlus'
 import { Badge, Button, Container, Section, SectionHeading } from '../../components/ui'
-import RadarChart from '../../components/sections/RadarChart'
 import DiagnosticCta from '../../components/sections/DiagnosticCta'
 import ContactSection from '../../components/sections/ContactSection'
 import JobTeaser from '../../components/cards/JobTeaser'
-
-const EXAMPLE_SCORES = [3.8, 3.2, 2.6, 4.1]
+import PeopleScene from '../../components/sections/PeopleScene'
+import PuzzleFourPs from '../../components/sections/PuzzleFourPs'
+import LeadershipBand from '../../components/sections/LeadershipBand'
+import equipeHero from '../../assets/people/equipe-hero.webp'
+import consultora from '../../assets/people/consultora.webp'
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_10%,var(--color-brand-100),transparent_70%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-line)_1px,transparent_1px)] bg-[size:56px_56px] opacity-40 [mask-image:radial-gradient(70%_60%_at_70%_20%,black,transparent)]" />
-      <Container wide className="relative grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-        <div className="animate-fade-up">
-          <Badge>Consultoria de RH para o varejo</Badge>
+    <section className="relative overflow-hidden bg-sky-hero">
+      <Container wide className="relative grid items-center gap-10 pt-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+        <div className="animate-fade-up pb-6 lg:pb-24">
+          <Badge className="bg-white/70 backdrop-blur">Consultoria de RH para o varejo</Badge>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-            Gestão de pessoas que faz o varejo <span className="text-brand-600">crescer</span>.
+            O RH que transforma o <span className="text-brand-500">varejo</span> de forma <span className="text-brand-600">simples e prática</span>.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Estruturamos o RH em 4 Ps estratégicos, porque resultado sustentável só acontece quando
-            Pessoas, Processos, Performance e Prevenção caminham juntos.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">
+            Do diagnóstico à prática: estruturamos o RH em 4 Ps estratégicos, porque resultado sustentável só acontece
+            quando Pessoas, Processos, Performance e Prevenção caminham juntos.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to={PATHS.diagnostico} size="lg">
               <ClipboardCheck className="size-5" aria-hidden /> Fazer o diagnóstico
             </Button>
-            <Button to={PATHS.easyPlus} variant="secondary" size="lg">Conhecer o Easy+</Button>
+            <Button to={PATHS.easyPlus} variant="secondary" size="lg" className="bg-white/80">Conhecer o Easy+</Button>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {['Foco em lojas, franquias e redes', 'Treinamentos com certificado', 'Do diagnóstico ao acompanhamento'].map((t) => (
-              <li key={t} className="inline-flex items-center gap-2"><Check className="size-4 text-emerald-600" aria-hidden />{t}</li>
-            ))}
-          </ul>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+            <Link to={PATHS.vagas} className="text-brand-700 underline-offset-4 hover:underline">Buscar vagas</Link>
+            <Link to={PATHS.cadastro} className="text-brand-700 underline-offset-4 hover:underline">Anunciar vagas</Link>
+            <Link to={PATHS.trilhas} className="text-brand-700 underline-offset-4 hover:underline">Formação de liderança</Link>
+          </div>
         </div>
 
-        {/* Ilustração: exemplo de devolutiva do diagnóstico */}
-        <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]">
-          <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-100 via-white to-soft" />
-          <div className="rounded-3xl bg-white p-6 shadow-lift ring-1 ring-line">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted">Exemplo de devolutiva</p>
-              <span className="rounded-full bg-soft px-2.5 py-1 text-xs font-semibold text-brand-700">4 Ps</span>
-            </div>
-            <div className="mt-4 flex items-center gap-4 rounded-2xl bg-navy p-4 text-white">
-              <span className="font-display text-5xl font-bold leading-none">3,4<small className="text-lg text-white/60">/5</small></span>
-              <span className="text-sm text-white/80"><b className="block text-white">Índice geral</b>Prática parcialmente estruturada</span>
-            </div>
-            <RadarChart
-              className="mx-auto mt-2 w-full max-w-[300px]"
-              values={EXAMPLE_SCORES}
-              labels={PILARES.map((p) => p.name)}
-              colors={PILARES.map((p) => p.color)}
-              title="Exemplo de radar com as notas dos 4 Ps"
-            />
+        <PeopleScene image={equipeHero} priority className="mx-auto w-full max-w-[560px] self-end animate-fade-up [animation-delay:120ms]">
+          <div className="absolute bottom-[14%] left-0 hidden items-center gap-3 rounded-2xl bg-white/85 p-3 pr-4 shadow-lift ring-1 ring-white backdrop-blur sm:flex">
+            <span className="grid size-11 place-items-center rounded-xl bg-navy font-display text-lg font-bold text-white">3,4</span>
+            <span className="text-xs leading-tight text-muted"><b className="block text-sm text-navy">Índice dos 4 Ps</b>exemplo de devolutiva</span>
           </div>
-        </div>
+        </PeopleScene>
       </Container>
+      <PillarsBar />
     </section>
+  )
+}
+
+/** Barra de vidro com os 4 Ps sobre a borda do topo (como no site original). */
+function PillarsBar() {
+  return (
+    <Container wide className="relative -mt-4 pb-10 sm:-mt-10">
+      <ul className="grid grid-cols-2 gap-1 rounded-3xl bg-white/80 p-2 shadow-lift ring-1 ring-white backdrop-blur-md lg:grid-cols-4">
+        {PILARES.map(({ key, name, icon: Icon, tagline, color }) => (
+          <li key={key}>
+            <Link to={PATHS.pilar(key)} className="group flex h-full items-center gap-3 rounded-2xl p-3 transition hover:bg-white">
+              <span className="orb grid size-11 shrink-0 place-items-center rounded-full text-white">
+                <Icon className="size-5 drop-shadow" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-1 font-bold text-navy">{name}<ArrowRight className="size-3.5 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" style={{ color }} aria-hidden /></span>
+                <span className="block text-xs leading-snug text-muted">{tagline}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Container>
   )
 }
 
@@ -87,30 +96,33 @@ function ClientsStrip() {
 function PilaresSection() {
   return (
     <Section id="pilares">
-      <SectionHeading
-        eyebrow="Nossa metodologia"
-        title="Por que trabalhamos com os 4 Ps?"
-        lead="A gestão de pessoas só funciona quando é completa, integrada e preventiva. Atuar apenas em um ponto gera soluções rasas e resultados temporários."
-      />
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {PILARES.map(({ key, name, icon: Icon, color, tagline, outcome }) => (
-          <Link
-            key={key}
-            to={PATHS.pilar(key)}
-            className="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-lift"
-          >
-            <span className="absolute inset-x-0 top-0 h-1" style={{ background: color }} />
-            <span className="grid size-12 place-items-center rounded-2xl" style={{ color, background: `color-mix(in srgb, ${color} 12%, white)` }}>
-              <Icon className="size-6" aria-hidden />
-            </span>
-            <h3 className="mt-5 font-display text-2xl font-bold text-navy">{name}</h3>
-            <p className="mt-1 text-sm font-medium" style={{ color }}>{tagline}</p>
-            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{outcome}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:gap-2.5 transition-all">
-              Ver o que fazemos <ArrowRight className="size-4" aria-hidden />
-            </span>
-          </Link>
-        ))}
+      <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="mx-auto w-full max-w-md">
+          <PuzzleFourPs />
+          <p className="mt-6 text-center text-sm text-muted">Clique em uma peça para ver o que fazemos em cada pilar.</p>
+        </div>
+        <div>
+          <SectionHeading
+            eyebrow="Nossa metodologia"
+            title={<>Os 4 pilares juntos <span className="text-brand-500">fazem a diferença</span>.</>}
+            lead="Atuar em pontos isolados gera resultados superficiais. Como peças de um quebra-cabeça, quando os 4 Ps se encaixam o RH deixa de ser operacional e passa a ser estratégico, humano e orientado a resultado."
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {PILARES.map(({ key, name, icon: Icon, color, outcome }) => (
+              <li key={key}>
+                <Link to={PATHS.pilar(key)} className="group flex h-full gap-3 rounded-2xl bg-canvas p-4 ring-1 ring-line/60 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-card">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl text-white" style={{ background: color }}>
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="flex items-center gap-1.5 font-bold text-navy">{name}<ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" aria-hidden /></span>
+                    <span className="mt-0.5 line-clamp-3 block text-sm leading-relaxed text-muted">{outcome}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   )
@@ -125,15 +137,19 @@ function ServicosSection() {
   ]
   return (
     <Section id="servicos" tone="canvas">
-      <SectionHeading eyebrow="Soluções" title="Tudo o que o RH do varejo precisa, em um só parceiro" />
+      <SectionHeading eyebrow="Nossos serviços" title={<>Tudo o que o RH do varejo precisa, <span className="text-brand-500">em um só parceiro</span></>} />
       <div className="mt-12 grid gap-5 lg:grid-cols-3">
         {servicos.map(({ icon: Icon, title, text, to, cta, big }) => (
           <Link key={title} to={to}
-            className={`group flex flex-col rounded-3xl bg-white p-7 ring-1 ring-line transition-shadow hover:shadow-lift ${big ? 'lg:col-span-2' : ''}`}>
-            <Icon className="size-8 text-brand-600" aria-hidden />
-            <h3 className="mt-5 font-display text-2xl font-bold text-navy">{title}</h3>
-            <p className="mt-2 max-w-lg flex-1 text-[15px] leading-relaxed text-muted">{text}</p>
-            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+            className={`group relative flex flex-col overflow-hidden rounded-3xl bg-blue-card p-7 text-white shadow-card transition hover:-translate-y-1 hover:shadow-lift ${big ? 'lg:col-span-2' : ''}`}>
+            <span className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-125" aria-hidden />
+            <span className="pointer-events-none absolute -bottom-12 -left-8 size-32 rounded-full bg-white/[0.07]" aria-hidden />
+            <span className="relative grid size-14 place-items-center rounded-full bg-white/15 ring-1 ring-white/40">
+              <Icon className="size-7" aria-hidden />
+            </span>
+            <h3 className="relative mt-5 font-display text-2xl font-bold">{title}</h3>
+            <p className="relative mt-2 max-w-lg flex-1 text-[15px] leading-relaxed text-white/85">{text}</p>
+            <span className="relative mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-navy/80 px-5 py-2.5 text-sm font-semibold shadow-sm transition group-hover:bg-navy">
               {cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </span>
           </Link>
@@ -145,26 +161,28 @@ function ServicosSection() {
 
 function EasyPlusHighlight() {
   return (
-    <section className="relative overflow-hidden bg-navy py-20 text-white sm:py-24">
-      <div className="pointer-events-none absolute -left-32 top-10 size-96 rounded-full bg-brand-600/30 blur-3xl" />
-      <Container wide className="relative grid items-center gap-12 lg:grid-cols-2">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-300">Solução de entrada</p>
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Easy+ <span className="text-brand-300">(PLUS)</span></h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+    <section className="relative overflow-hidden bg-steel-band text-white">
+      <div className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-white/10 blur-2xl" aria-hidden />
+      <Container wide className="relative grid items-end gap-10 pt-16 lg:grid-cols-[1.1fr_0.8fr_1fr] lg:pt-20">
+        <div className="pb-14 lg:pb-20">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/80">Solução de entrada</p>
+          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight [text-shadow:0_2px_12px_rgba(27,53,99,.25)] sm:text-5xl">Easy+ <span className="font-bold text-white/85">(PLUS)</span></h2>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
             Treinamentos reunidos em pacotes prontos e estruturados. A empresa escolhe uma solução já organizada,
             sem precisar contratar cada treinamento separado.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button to={PATHS.easyPlus} variant="light" size="lg">Conhecer o Easy+ <ArrowRight className="size-4" aria-hidden /></Button>
-          </div>
+          <Button to={PATHS.easyPlus} variant="light" size="lg" className="mt-8">Conhecer o Easy+ <ArrowRight className="size-4" aria-hidden /></Button>
         </div>
-        <ul className="grid gap-3">
+        <div className="relative mx-auto hidden w-full max-w-[300px] self-end lg:block">
+          <div className="absolute inset-x-2 bottom-0 top-[12%] rounded-t-[2.5rem] bg-white/20 ring-1 ring-white/30" aria-hidden />
+          <img src={consultora} alt="" className="relative block w-full drop-shadow-[0_20px_30px_rgba(27,53,99,0.3)]" loading="lazy" />
+        </div>
+        <ul className="grid gap-3 pb-14 lg:pb-20">
           {EASY_PLUS_FRENTES.map(({ n, name, icon: Icon }) => (
-            <li key={n} className="flex items-center gap-4 rounded-2xl bg-white/[0.05] px-5 py-4 ring-1 ring-white/10">
-              <span className="font-display text-sm font-bold text-brand-300 tabular-nums">{n}</span>
-              <Icon className="size-5 text-white/80" aria-hidden />
-              <span className="font-medium">{name}</span>
+            <li key={n} className="flex items-center gap-4 rounded-2xl bg-white/15 px-5 py-4 ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20">
+              <span className="font-display text-sm font-bold tabular-nums text-white/70">{n}</span>
+              <Icon className="size-5" aria-hidden />
+              <span className="font-semibold">{name}</span>
             </li>
           ))}
         </ul>
@@ -228,6 +246,7 @@ export default function HomePage() {
       <PilaresSection />
       <ServicosSection />
       <EasyPlusHighlight />
+      <LeadershipBand />
       <TrilhasTeaser />
       <VagasDestaque />
       <DiagnosticCta />
